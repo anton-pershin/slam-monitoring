@@ -115,8 +115,11 @@ def main(cfg: DictConfig) -> None:
     # where scores is a list of integers and model_answers is a list of strings
     # scores and model_answers share indices
 
+    # Load the eval case collection data
+    eval_cases = eval_case_collection.load()
+
     # Dump evaluation reports
-    dump_evaluation_reports(records, eval_case_collection)
+    dump_evaluation_reports(records, eval_cases)
 
 
 if __name__ == "__main__":
