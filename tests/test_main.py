@@ -174,6 +174,9 @@ class TestMain:
         
         # Mock instantiated objects
         mock_eval_case_collection = Mock()
+        mock_eval_cases = [{"test": "eval_case"}]
+        mock_eval_case_collection.load.return_value = mock_eval_cases
+        
         mock_storage_adapter = Mock()
         mock_records = [{"test": "data"}]
         mock_storage_adapter.load.return_value = mock_records
@@ -187,4 +190,5 @@ class TestMain:
         mock_omegaconf_load.assert_called_once_with("test_collection.yaml")
         assert mock_instantiate.call_count == 2
         mock_storage_adapter.load.assert_called_once_with("test_regex")
-        mock_dump_reports.assert_called_once_with(mock_records, mock_eval_case_collection)
+        mock_eval_case_collection.load.assert_called_once()
+        mock_dump_reports.assert_called_once_with(mock_records, mock_eval_cases)
