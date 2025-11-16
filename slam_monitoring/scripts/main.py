@@ -64,8 +64,8 @@ def dump_evaluation_reports(records, eval_case_collection, output_dir="."):
                 "index": i,
                 "score": score,
                 "model_answer": model_answer,
-                "model_input": model_input,
-                "groundtruth": groundtruth
+                "model_input": str(model_input) if model_input is not None else "None",
+                "groundtruth": str(groundtruth) if groundtruth is not None else "None"
             }
             csv_rows.append(csv_row)
     
@@ -75,8 +75,8 @@ def dump_evaluation_reports(records, eval_case_collection, output_dir="."):
         json.dump(summary_data, f, indent=2, ensure_ascii=False)
     
     # Write raw CSV
+    csv_file = output_dir / "raw_eval_report.csv"
     if csv_rows:
-        csv_file = output_dir / "raw_eval_report.csv"
         fieldnames = ["group_id", "timestamp", "model", "eval_case_collection", 
                      "index", "score", "model_answer", "model_input", "groundtruth"]
         
@@ -84,6 +84,14 @@ def dump_evaluation_reports(records, eval_case_collection, output_dir="."):
             writer = csv.DictWriter(f, fieldnames=fieldnames)
             writer.writeheader()
             writer.writerows(csv_rows)
+    else:
+        # Create empty CSV file with headers
+        fieldnames = ["group_id", "timestamp", "model", "eval_case_collection", 
+                     "index", "score", "model_answer", "model_input", "groundtruth"]
+        
+        with open(csv_file, 'w', newline='', encoding='utf-8') as f:
+            writer = csv.DictWriter(f, fieldnames=fieldnames)
+            writer.writeheader()
     
     print(f"Reports saved to {summary_file} and {csv_file}")
 
