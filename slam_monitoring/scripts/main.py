@@ -103,23 +103,10 @@ def main(cfg: DictConfig) -> None:
     eval_storage_adapter = instantiate(cfg.storage_adapter)
     records = eval_storage_adapter.load(cfg.search_regex)
 
-    # records will have a list of result_dict like this:
-#    result_dict = {
-#        "group_id": group_id,
-#        "timestamp": datetime_now.timestamp(),
-#        "model": model.name,
-#        "eval_case_collection": eval_case_collection.name,
-#        "scores": scores,
-#        "model_answers": model_answers
-#    }
-    # where scores is a list of integers and model_answers is a list of strings
-    # scores and model_answers share indices
-
-    # Load the eval case collection data
-    eval_cases = eval_case_collection.load()
+    eval_case_collection.load()
 
     # Dump evaluation reports
-    dump_evaluation_reports(records, eval_cases)
+    dump_evaluation_reports(records, eval_case_collection)
 
 
 if __name__ == "__main__":
