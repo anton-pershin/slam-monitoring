@@ -10,4 +10,4 @@ hydra_root: ${user_settings.hydra_root}
 hydra_dir: ${user_settings.hydra_dir}
 
 search_regex: "eval:*"
-eval_case_collection_yaml: ${project_path}/../slam-eval/config/collection/big_bench_hard.yaml
+eval_case_collection_root: ${project_path}/../slam-eval/config/collection
