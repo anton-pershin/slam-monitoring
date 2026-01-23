@@ -8,6 +8,7 @@ project_path: ${user_settings.project_path}
 result_dir: ${user_settings.result_dir}
 hydra_root: ${user_settings.hydra_root}
 hydra_dir: ${user_settings.hydra_dir}
+dataset_root: ${user_settings.dataset_root}
 
 search_regex: "eval:*"
 eval_case_collection_root: ${project_path}/../slam-eval/config/collection

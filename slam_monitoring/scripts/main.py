@@ -136,7 +136,14 @@ def main(cfg: DictConfig) -> None:
 
         # Load and instantiate the collection
         collection_cfg = OmegaConf.load(full_path)
-        eval_case_collection = instantiate(collection_cfg)
+        collection_cfg = OmegaConf.create(
+            {
+                "collection": collection_cfg,
+                "dataset_root": cfg.dataset_root,
+            }
+        )
+        OmegaConf.resolve(collection_cfg)
+        eval_case_collection = instantiate(collection_cfg.collection)
         eval_case_collection.load()
 
         # Convert iterator to list once
