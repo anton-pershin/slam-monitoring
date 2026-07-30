@@ -220,9 +220,10 @@ class TestMain:
         mock_cfg.eval_case_collection_root = "/path/to/collections"
         mock_cfg.storage_adapter = {"_target_": "test.adapter"}
         mock_cfg.search_regex = "test_regex"
+        mock_cfg.dataset_root = "/path/to/datasets"
         
-        # Mock collection config
-        mock_collection_cfg = Mock()
+        # Mock collection config (dict is used to avoid OmegaConf rejecting Mock objects)
+        mock_collection_cfg = {"_target_": "test.collection"}
         mock_omegaconf_load.return_value = mock_collection_cfg
         
         # Mock instantiated objects
@@ -275,6 +276,10 @@ class TestMain:
         mock_cfg.eval_case_collection_root = "/path/to/collections"
         mock_cfg.storage_adapter = {"_target_": "test.adapter"}
         mock_cfg.search_regex = "test_regex"
+        mock_cfg.dataset_root = "/path/to/datasets"
+
+        # Mock collection config (dict return value to avoid OmegaConf rejecting Mock objects)
+        mock_omegaconf_load.return_value = {"_target_": "test.collection"}
         
         # Mock storage adapter
         mock_storage_adapter = Mock()
