@@ -132,7 +132,7 @@ def main(cfg: DictConfig) -> None:
     for collection_name in unique_collections:
         # Transform collection name: "abc__def" -> "abc/def.yaml"
         collection_path = collection_name.replace("__", "/") + ".yaml"
-        full_path = Path(cfg.eval_case_collection_root) / collection_path
+        full_path = Path(cfg.slam_shared_config) / "collection" / collection_path
 
         # Load and instantiate the collection
         collection_cfg = OmegaConf.load(full_path)
