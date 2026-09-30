@@ -12,13 +12,11 @@ conda activate myenv
 ```bash
 pip install -r requirements.txt
 ```
-3. Set up `/config/user_settings/user_settings.yaml`
+3. Set up environment variables mentioned in `/config/user_settings/user_settings.yaml`
 4. Run one of the scripts `/slam_monitoring/scripts/main.py` and do not forget to modify the corresponding config file in `/config/config_main.yaml'
 ```bash
 python slam_monitoring/scripts/main.py
 ```
-
-⚠️  DO NOT commit your `user_settings.yaml`
 
 ## Scripts
 

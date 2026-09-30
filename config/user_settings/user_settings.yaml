@@ -1,5 +1,4 @@
-project_path: /path/to/this/repo
-hydra_root: ${user_settings.project_path}/hydra
+hydra_root: ${oc.env:SLAM_MONITORING_HYDRA_PATH, /tmp/slam_monitoring_hydra}
 hydra_dir: ${user_settings.hydra_root}/${now:%Y-%m-%d}/${now:%H-%M-%S}
 result_dir: ${user_settings.hydra_dir}
-dataset_root: /path/to/datasets
+dataset_root: ${oc.env:SLAM_CORE_DATASET_PATH, null}

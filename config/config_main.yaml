@@ -4,12 +4,11 @@ defaults:
   - hydra: base
   - storage_adapter: local_jsonl
 
-project_path: ${user_settings.project_path}
 result_dir: ${user_settings.result_dir}
 hydra_root: ${user_settings.hydra_root}
 hydra_dir: ${user_settings.hydra_dir}
 dataset_root: ${user_settings.dataset_root}
-slam_shared_config: ${oc.env:SLAM_SHARED_CONFIG,/path/to/slam/shared/config}
+slam_shared_config: ${oc.env:SLAM_SHARED_CONFIG_PATH, null}
 
 hydra:
   searchpath:
